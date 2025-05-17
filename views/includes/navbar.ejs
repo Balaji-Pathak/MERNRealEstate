@@ -1,0 +1,115 @@
+<nav class="navbar navbar-default">
+    <div class="container">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navigation">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <% if (companyInfo && companyInfo.Logo) { %>
+                <a class="navbar-brand" href="/home" style="height:65px !important;">
+                    <img src="<%= companyInfo.Logo %>" alt="Company Logo">
+                </a>
+                <% } %>
+        </div>
+        <div class="collapse navbar-collapse yamm" id="navigation">
+            <div class="button navbar-right">
+                <% if (!isLoggedIn) { %>
+                    <a href="/agent/login">
+                        <button class="navbar-btn nav-button wow bounceInRight login" data-wow-delay="0.42s">Agent
+                            Login</button>
+                    </a>
+                    <a href="/login">
+                        <button class="navbar-btn nav-button wow bounceInRight login"
+                            data-wow-delay="0.45s">Login</button>
+                    </a>
+                    <a href="/signup">
+                        <button class="navbar-btn nav-button wow fadeInRight" data-wow-delay="0.48s">Signup</button>
+                    </a>
+                    <% } else { %>
+                        <form action="/logout" method="post" style="display: inline;">
+                            <button type="submit" class="navbar-btn nav-button wow bounceInRight login"
+                                data-wow-delay="0.45s">Logout</button>
+                        </form>
+                        <% if (!isAgent) { %>
+                            <a href="/purchase-history">
+                                <button class="navbar-btn nav-button wow fadeInRight" data-wow-delay="0.48s">See Your
+                                    Purchase History</button>
+                            </a>
+                            <% } %>
+                                <% if (isLoggedIn && isAgent) { %>
+                                    <a href="/property/new">
+                                        <button class="navbar-btn nav-button wow fadeInRight"
+                                            data-wow-delay="0.48s">Submit Your Property</button>
+                                    </a>
+                                    <% } %>
+                                        <% } %>
+
+            </div>
+            <ul class="main-nav nav navbar-nav navbar-right">
+                <% if (navbar && navbar.length> 0) { %>
+                    <% navbar.forEach(function(nav) { %>
+                        <% if (nav.Navbar_Name==='Template' ) { %>
+                            <li class="dropdown yamm-fw" data-wow-delay="0.1s">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown"
+                                    data-delay="200">
+                                    <%= nav.Navbar_Name %> <b class="caret"></b>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <div class="yamm-content">
+                                            <div class="row">
+                                                <div class="col-sm-3">
+                                                    <h5>Home pages</h5>
+                                                    <ul>
+                                                        <li><a href="/home">Home Style 1</a></li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <h5>Pages and blog</h5>
+                                                    <ul>
+                                                        <li><a href="/blog">Blogs</a></li>
+                                                        <li><a href="/contact">Contact</a></li>
+                                                        <li><a href="/faqs">FAQ page</a></li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <h5>Property</h5>
+                                                    <ul>
+                                                        <li><a href="/properties">Properties</a></li>
+
+                                                    </ul>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <h5>User account</h5>
+                                                    <ul>
+                                                        <% if (isLoggedIn && isAgent) { %>
+                                                            <li><a href="/myproperties">Your properties</a></li>
+                                                            <li><a href="/property/new">Submit property</a></li>
+                                                            <% } %>
+                                                                <li><a href="/changePassword">Change Password</a></li>
+                                                                <li><a href="/userprofile">Your profile</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <% } else { %>
+                                <li class="dropdown ymm-sw" data-wow-delay="0.1s">
+                                    <a href="/<%= nav.Navbar_Name.toLowerCase() %>">
+                                        <%= nav.Navbar_Name %>
+                                    </a>
+                                </li>
+                                <% } %>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <li><a href="#">No items available</a></li>
+                                            <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
