@@ -17,7 +17,7 @@ module.exports = (req, res, next) => {
     // If user has JWT token
     const token = req.cookies.jwt;
     try {
-        const decoded = jwt.verify(token, 'your-jwt-secret');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded;
         req.isLoggedIn = true;
         

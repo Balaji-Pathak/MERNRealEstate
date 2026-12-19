@@ -248,7 +248,7 @@ exports.postLogin = async (req, res, next) => {
         // Create JWT token
         const token = jwt.sign(
             { userId: user._id, email: user.Email },
-            'your-jwt-secret',
+            process.env.JWT_SECRET,
             { expiresIn: '24h' }
         );
 

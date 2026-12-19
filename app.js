@@ -55,7 +55,7 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIO(server);
 const sessionMiddleware = session({
-    secret:  'your-secret-key',
+    secret: process.env.SESSION_SECRET,
     resave: true,
     saveUninitialized: false,
     cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
@@ -210,7 +210,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(session({
-    secret: 'your-secret-key',
+    secret: process.env.SESSION_SECRET,
     resave: true,
     saveUninitialized: false,
     cookie: {
@@ -289,10 +289,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-mongoose.connect('mongodb+srv://balajipathak:pUo5vnHtW84bZTej@cluster0.himqpss.mongodb.net/realEstate', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-})
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('MongoDB connected'))
+    .catch((err) => {
+        console.error('MongoDB connection failed:', err.message);
+        process.exit(1);
+    });
 
 app.use('/graphql', graphqlHTTP({
     schema: schema,
@@ -331,7 +333,7 @@ const authenticateToken = (req, res, next) => {
         return next();
     }
 
-    jwt.verify(token, 'your-jwt-secret', (err, user) => {
+    jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
         if (err) {
             return next();
         }
